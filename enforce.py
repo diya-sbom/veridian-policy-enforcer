@@ -8,7 +8,6 @@ required_fields = [
     "decision",
     "record_hash"
 ]
-
 with open("../mira/blessed/pass_v1.json", "r") as f:
     receipt = json.load(f)
 
