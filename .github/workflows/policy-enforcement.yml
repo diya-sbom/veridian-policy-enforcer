@@ -1,0 +1,27 @@
+name: Policy Enforcement
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  policy-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout policy repo
+        uses: actions/checkout@v4
+
+      - name: Checkout MIRA repo
+        uses: actions/checkout@v4
+        with:
+          repository: diya-sbom/mira
+          path: mira
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run policy enforcement
+        run: python3 enforce.py
